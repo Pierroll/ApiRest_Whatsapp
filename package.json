@@ -1,0 +1,40 @@
+{
+  "name": "whatsapp-wisp-lan-pro",
+  "version": "1.0.0",
+  "description": "API WhatsApp con whatsapp-web.js, Express y EJS",
+  "type": "commonjs",
+  "main": "src/indexV10_3000.js",
+  "scripts": {
+    "start": "pm2 start ecosystem.config.js",
+    "start:dev": "nodemon src/indexV10_3000.js",
+    "start:index": "pm2 start src/indexV10_3000.js --name indexV10_3000",
+    "start:monitor": "pm2 start src/Monitor-service.js --name monitor_4000",
+    "logs": "pm2 logs",
+    "logs:index": "pm2 logs indexV10_3000",
+    "logs:monitor": "pm2 logs monitor_4000",
+    "restart:all": "pm2 restart all",
+    "stop:all": "pm2 stop all",
+    "delete:all": "pm2 delete all",
+    "save": "pm2 save",
+    "postinstall": "node -e \"try{require('puppeteer');}catch(e){process.exit(1)}\" && npx puppeteer browsers install chrome || echo 'Chromium ya instalado'"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "axios": "^1.7.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "fs-extra": "^11.2.0",
+    "mssql": "^11.0.1",
+    "puppeteer": "^24.22.3",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "unzipper": "^0.12.3",
+    "whatsapp-web.js": "^1.34.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

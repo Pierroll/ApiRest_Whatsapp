@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wisp Lan Pro</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #qrcode {
+            width: 300px;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">La página se actualizará en: <span id="countdown">50</span> segundos</div>
+    <br>
+    <h1>Por favor, escanea el código QR</h1>
+    <div id="qrcode">
+        <img src="<%= qrCode %>" alt="QR Code" width="300" height="300" />
+    </div>
+    <div class="instructions">
+        <p>Para escanear el código QR y conectarte:</p>
+        <ol>
+            <li>Abre WhatsApp en tu teléfono 📱.</li>
+            <li>Toca los tres puntos en la esquina superior derecha ⋯.</li>
+            <li>Selecciona "Dispositivos vinculados" 📶.</li>
+            <li>Selecciona "Vincular un Dispositivo" 🔗.</li>
+            <li>Escanear el código QR en tu pantalla 📷.</li>
+            <li>Y listo, eso sería todo 🫡😉.</li>
+        </ol>
+    </div>
+    <script type="text/javascript">
+        const clientId = '<%= clientId %>'; // Asegúrate de pasar clientId desde el servidor
+
+        // Configura el temporizador para que se actualice la página
+        let countdown = 50; // Tiempo en segundos
+        const countdownElement = document.getElementById('countdown');
+        const updateInterval = setInterval(() => {
+            if (countdown <= 0) {
+                clearInterval(updateInterval);
+                location.reload(); // Recargar la página cuando el temporizador llegue a 0
+            } else {
+                countdown--;
+                countdownElement.textContent = countdown;
+            }
+        }, 1000); // Actualizar cada segundo
+
+        function checkSession() {
+            fetch(`/check-session?clientId=${clientId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === '1') {
+                        // La sesión está activa, detener la recarga
+                        clearInterval(updateInterval);
+                        alert('La sesión está activa. Puedes cerrar esta página.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al verificar el estado de la sesión:', error);
+                });
+        }
+
+        // // Recargar la página cada 7 segundos si la sesión no está activa
+        // const updateInterval = setInterval(() => {
+        //     fetch(`/check-session?clientId=${clientId}`)
+        //         .then(response => response.json())
+        //         .then(data => {
+        //             if (data.status === '1') {
+        //                 // La sesión está activa, detener la recarga
+        //                 clearInterval(updateInterval);
+        //                 alert('La sesión está activa. Puedes cerrar esta página.');
+        //             } else {
+        //                 // La sesión no está activa, recargar la página
+        //                 location.reload();
+        //             }
+        //         })
+        //         .catch(error => {
+        //             console.error('Error al verificar el estado de la sesión:', error);
+        //         });
+        // }, 7000); // Actualizar cada 7 segundos
+    </script>
+</body>
+</html>
