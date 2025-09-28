@@ -1,5 +1,5 @@
 {
-  "name": "whatsapp-wisp-lan-pro",
+  "name": "apirest_whatsapp", 
   "version": "1.0.0",
   "description": "API WhatsApp con whatsapp-web.js, Express y EJS",
   "type": "commonjs",
@@ -36,5 +36,16 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pierroll/ApiRest_Whatsapp.git"
+  },
+  "author": "Pierroll <you@example.com>",
+  "keywords": ["whatsapp", "whatsapp-web.js", "express", "ejs", "puppeteer", "pm2"],
+  "bugs": {
+    "url": "https://github.com/Pierroll/ApiRest_Whatsapp/issues"
+  },
+  "homepage": "https://github.com/Pierroll/ApiRest_Whatsapp#readme"
 }
